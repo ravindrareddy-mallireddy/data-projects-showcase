@@ -100,7 +100,10 @@ def freight():
     import datetime
     sites = {r["site_id"]: r for r in csv.DictReader(open(M1 / "dim_site.csv"))}
     sections = sorted({r["section"] for r in sites.values()}, key=lambda x: int([r for r in sites.values() if r["section"] == x][0]["section_order"]))
-    km = {r["section"]: float(r["section_km"]) for r in sites.values()}
+    _k = collections.defaultdict(list)
+    for r in sites.values():
+        _k[r["section"]].append(float(r["section_km"]))
+    km = {s: round(sum(v) / len(v), 3) for s, v in _k.items()}  # road km, mean of the two carriageways
     dirs = ["Northbound", "Southbound"]
     months = []
     cell = collections.defaultdict(lambda: [0] * 7)   # (dir, section, dow, hour) -> sums
