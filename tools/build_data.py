@@ -118,7 +118,7 @@ def freight():
     months.sort()
     rows = [[k[0], k[1], k[2], k[3]] + [round(x, 3) if i == 5 else x for i, x in enumerate(v[:6])] for k, v in sorted(cell.items())]
     mrows = [[k[0], k[1], months.index(k[2])] + [round(x, 3) if i == 5 else x for i, x in enumerate(v[:6])] for k, v in sorted(mcell.items())]
-    return {"sections": sections, "km": [km[x] for x in sections], "months": months, "rate": 87.29, "rows": rows, "mrows": mrows}
+    return {"sections": sections, "km": [km[x] for x in sections], "months": months, "rate": 89.09, "rows": rows, "mrows": mrows}
 
 
 data = {"nhs": nhs(), "epc": epc(), "m1": freight()}
