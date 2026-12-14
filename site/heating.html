@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home heating in the NG postcodes | Ravindra Reddy Mallireddy</title>
+<meta name="description" content="Interactive map of 433,134 energy certificates across 29 NG postcode districts: efficiency, heating type and modelled cost.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="brand" href="/">Ravindra Reddy Mallireddy</a><nav aria-label="Pages"><a href="/">Home</a><a href="/nhs">NHS waiting times</a><a href="/heating" aria-current="page">Home heating</a></nav></div></header>
+<main id="main">
+<section class="project wrap first" id="heating" aria-labelledby="heat-h">
+  <div class="p-head">
+    <span class="tag">Project 2</span>
+    <h2 id="heat-h">Home heating in the NG postcodes</h2>
+    <p class="lede">The question: which homes in the NG postcodes are expensive to heat, and what would it take to fix them? The data is the government's domestic Energy Performance Certificate register (30.7 million certificates, 433,134 NG homes after keeping the latest certificate for each), plus Ofgem price cap rates. Click a district on the map.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Project 2 filters">
+    <label class="field">District
+      <select id="district-select"></select>
+    </label>
+    <p class="hint">Circle size is the number of homes. Darker means a bigger share of homes rated below band C.</p>
+  </div>
+
+  <div class="grid2 map-grid">
+    <figure class="panel">
+      <figcaption><span class="ptitle">Share of homes below band C, by district</span><span class="psub">Positions are the district centres</span></figcaption>
+      <div id="map" class="chart map" role="group" aria-label="Map of NG postcode districts"></div>
+      <div class="ramp"><span>24%</span><i></i><span>70%</span></div>
+    </figure>
+    <div class="side">
+      <div class="tiles tight" id="epc-tiles" aria-live="polite"></div>
+      <figure class="panel">
+        <figcaption><span class="ptitle">Energy bands</span><span class="psub" id="band-sub"></span></figcaption>
+        <div id="band-chart" class="chart short"></div>
+        <div class="legend"><span><i class="sw" style="background:#b9cde6"></i>A to C</span><span><i class="sw" style="background:#005eb8"></i>D to G (below C)</span></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <figure class="panel">
+      <figcaption><span class="ptitle">Older homes are far more likely to be below band C</span><span class="psub">Share below C by when the home was built; the tick is the NG average</span></figcaption>
+      <div id="age-chart" class="hbars"></div>
+    </figure>
+    <figure class="panel">
+      <figcaption><span class="ptitle">How homes are heated</span><span class="psub" id="heat-sub"></span></figcaption>
+      <div id="heat-chart" class="hbars"></div>
+    </figure>
+  </div>
+
+  <aside class="note">
+    <h3>What the cost figure means</h3>
+    <p>A certificate reports <em>primary</em> energy, which counts the energy lost making and delivering a fuel. The price cap is a price per <em>delivered</em> kWh. My first version priced the primary figure directly and electric homes came out about three times too expensive. I fixed it by dividing by the official primary energy factors (gas 1.22 or 1.130, electricity 3.07 or 1.501). The certificates do not say which version of the method they used, so I worked it out from the data. Costs are modelled for standard occupancy at the October to December 2026 price cap, exclude standing charges, and cover homes with a gas or electric supply (95% of homes).</p>
+  </aside>
+
+  <div class="shots">
+    <h3>The Power BI report</h3>
+    <div class="shot-row">
+      <button class="shot" data-src="/assets/epc_01_overview.jpg" data-alt="Overview page of the home heating report"><img src="/assets/epc_01_overview.jpg" alt="Overview page of the home heating report" loading="lazy"><span>Overview</span></button>
+      <button class="shot" data-src="/assets/epc_02_districts.jpg" data-alt="Districts page of the home heating report"><img src="/assets/epc_02_districts.jpg" alt="Districts page of the home heating report" loading="lazy"><span>Districts</span></button>
+      <button class="shot" data-src="/assets/epc_03_cost_and_age.jpg" data-alt="Cost and age page of the home heating report"><img src="/assets/epc_03_cost_and_age.jpg" alt="Cost and age page of the home heating report" loading="lazy"><span>Cost and age</span></button>
+    </div>
+  </div>
+<p class="next"><a href="/nhs">&larr; Project 1: NHS waiting times</a></p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+</div></footer>
+
+<div class="tooltip" id="tip" role="status" hidden></div>
+<dialog id="lightbox"><button class="close" aria-label="Close">Close</button><img alt=""></dialog>
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

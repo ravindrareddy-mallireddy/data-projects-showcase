@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two data projects, built end to end | Ravindra Reddy Mallireddy</title>
+<meta name="description" content="Interactive case studies: NHS waiting times at Sherwood Forest Hospitals, and home heating across the NG postcodes.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="brand" href="/">Ravindra Reddy Mallireddy</a><nav aria-label="Pages"><a href="/" aria-current="page">Home</a><a href="/nhs">NHS waiting times</a><a href="/heating">Home heating</a></nav></div></header>
+<main id="main">
+<section class="hero wrap" id="top">
+  <p class="eyebrow">Junior data and BI analyst, East Midlands</p>
+  <h1>Two public-data projects, taken from raw files to a finished report.</h1>
+  <p class="lede">I cleaned the data in Python, modelled it as a star schema, wrote the DAX measures, built the Power BI reports and checked every number against the source. Here are both, with the real data so you can explore them.</p>
+  <div class="cards">
+    <a class="card" href="/nhs">
+      <span class="tag">Project 1</span>
+      <h2>How long are people waiting at Sherwood Forest Hospitals?</h2>
+      <p>24 months of NHS referral-to-treatment data, compared with England.</p>
+      <dl class="mini"><div><dt>Waiting, Oct 2026</dt><dd id="h-nhs-1">32,724</dd></div><div><dt>Over 52 weeks</dt><dd id="h-nhs-2">1.6%</dd></div></dl>
+    </a>
+    <a class="card" href="/heating">
+      <span class="tag">Project 2</span>
+      <h2>Which homes in the NG postcodes are expensive to heat?</h2>
+      <p>433,134 energy certificates across 29 postcode districts.</p>
+      <dl class="mini"><div><dt>Homes below band C</dt><dd id="h-epc-1">50.6%</dd></div><div><dt>Could reach band C</dt><dd id="h-epc-2">88.9%</dd></div></dl>
+    </a>
+  </div>
+</section>
+
+
+<!-- ============ HOW ============ -->
+<section class="wrap how" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How I built them</h2>
+  <ol class="steps">
+    <li><b>Get the data.</b> Downloaded the public NHS RTT files and the 8.34 GB EPC bulk download.</li>
+    <li><b>Clean it in Python.</b> Streamed 30 million certificate rows, kept the latest certificate for each home, grouped messy age and tenure text, and dropped impossible values.</li>
+    <li><b>Model it.</b> A star schema in TMDL: one fact table with dimensions for date, trust, specialty, district and energy band.</li>
+    <li><b>Measure it.</b> 19 DAX measures for the NHS report and 18 for the heating report, including England benchmarks and rankings with a minimum-size rule.</li>
+    <li><b>Report it.</b> Three-page Power BI reports on a shared NHS-blue theme, with dropdown slicers.</li>
+    <li><b>Check it.</b> Re-computed headline numbers in Python and compared the NHS model with NHS England's published figures.</li>
+  </ol>
+  <h3>Honest limits</h3>
+  <ul class="limits">
+    <li>Only homes with an EPC are in the heating data, and certificates describe modelled, not measured, energy use.</li>
+    <li>The NHS England line is a benchmark of shares: seven large trusts did not submit in October 2026.</li>
+    <li>The Power BI reports run on a free licence, so they are shown here as screenshots; the charts above are rebuilt from the same aggregated data.</li>
+  </ul>
+  <p class="skills"><b>Tools and skills:</b> Python (pandas-free streaming and cleaning), SQL-style modelling, star schemas, DAX, TMDL, Power BI, data validation, writing up limits plainly.</p>
+</section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+</div></footer>
+
+<div class="tooltip" id="tip" role="status" hidden></div>
+<dialog id="lightbox"><button class="close" aria-label="Close">Close</button><img alt=""></dialog>
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

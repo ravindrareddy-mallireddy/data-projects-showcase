@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHS waiting times: Sherwood Forest vs England | Ravindra Reddy Mallireddy</title>
+<meta name="description" content="Interactive look at 24 months of NHS referral-to-treatment waiting times, Sherwood Forest Hospitals compared with England.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="brand" href="/">Ravindra Reddy Mallireddy</a><nav aria-label="Pages"><a href="/">Home</a><a href="/nhs" aria-current="page">NHS waiting times</a><a href="/heating">Home heating</a></nav></div></header>
+<main id="main">
+<section class="project wrap first" id="nhs" aria-labelledby="nhs-h">
+  <div class="p-head">
+    <span class="tag">Project 1</span>
+    <h2 id="nhs-h">NHS waiting times: Sherwood Forest Hospitals vs England</h2>
+    <p class="lede">The question: how long are patients waiting at Sherwood Forest Hospitals NHS Foundation Trust, and how does that compare with England? The data is NHS England's monthly referral-to-treatment (RTT) files, November 2024 to October 2026. Pick any trust to compare it with England.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Project 1 filters">
+    <label class="field">Trust
+      <input id="trust-input" list="trust-list" autocomplete="off" spellcheck="false" aria-describedby="trust-hint">
+      <datalist id="trust-list"></datalist>
+    </label>
+    <fieldset class="seg" aria-label="Measure">
+      <legend class="sr">Measure</legend>
+      <label><input type="radio" name="metric" value="o52" checked><span>Waiting over 52 weeks</span></label>
+      <label><input type="radio" name="metric" value="w18"><span>Seen within 18 weeks</span></label>
+      <label><input type="radio" name="metric" value="tot"><span>People waiting</span></label>
+    </fieldset>
+    <p class="hint" id="trust-hint">Type to search 141 trusts. Defaults to Sherwood Forest (RK5).</p>
+  </div>
+
+  <div class="tiles" id="nhs-tiles" aria-live="polite"></div>
+
+  <div class="grid2 nhs-grid">
+    <figure class="panel wide">
+      <figcaption><span id="line-title" class="ptitle"></span><span id="line-sub" class="psub"></span></figcaption>
+      <div id="line-chart" class="chart" role="img" aria-label="Line chart of the chosen measure by month"></div>
+      <div class="legend" id="line-legend"></div>
+      <details class="tbl"><summary>View as table</summary><div id="line-table"></div></details>
+    </figure>
+    <figure class="panel">
+      <figcaption><span class="ptitle">Where the longest waits are</span><span class="psub" id="spec-sub"></span></figcaption>
+      <div id="spec-chart" class="hbars"></div>
+    </figure>
+  </div>
+
+  <aside class="note">
+    <h3>Compare shares, not counts</h3>
+    <p>My England total for October 2026 is 6.59 million waiting. NHS England publishes about 7.4 million, because its figure includes estimates for seven trusts that did not submit data and mine uses submitted data only. The England <em>shares</em> do line up: 1.69% over 52 weeks in my model against about 1.6% published. So the England line here is always a share of the list, never a count, and Sherwood Forest's own figures are unaffected.</p>
+  </aside>
+
+  <div class="shots">
+    <h3>The Power BI report</h3>
+    <div class="shot-row" id="shots-nhs">
+      <button class="shot" data-src="/assets/01_backlog.jpg" data-alt="Backlog page of the NHS waiting times report"><img src="/assets/01_backlog.jpg" alt="Backlog page of the NHS waiting times report" loading="lazy"><span>Backlog</span></button>
+      <button class="shot" data-src="/assets/02_trend.jpg" data-alt="Trend page of the NHS waiting times report"><img src="/assets/02_trend.jpg" alt="Trend page of the NHS waiting times report" loading="lazy"><span>Trend</span></button>
+      <button class="shot" data-src="/assets/03_specialty.jpg" data-alt="Specialty page of the NHS waiting times report"><img src="/assets/03_specialty.jpg" alt="Specialty page of the NHS waiting times report" loading="lazy"><span>Specialty</span></button>
+    </div>
+  </div>
+<p class="next"><a href="/heating">Next: home heating in the NG postcodes &rarr;</a></p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+</div></footer>
+
+<div class="tooltip" id="tip" role="status" hidden></div>
+<dialog id="lightbox"><button class="close" aria-label="Close">Close</button><img alt=""></dialog>
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
