@@ -1,5 +1,5 @@
 (() => {
-  const D = window.DATA, N = D.nhs, E = D.epc;
+  const D = window.DATA, N = D.nhs || { months: [], trusts: {}, england: {} }, E = D.epc || {};
   const BLUE = "#005eb8", ORANGE = "#c2540a", LIGHT = "#b9cde6";
   const NS = "http://www.w3.org/2000/svg";
   const $ = (s) => document.querySelector(s);
@@ -70,7 +70,7 @@
     const o = h("option"); o.value = t.name; dl.appendChild(o);
   });
   const tin = $("#trust-input") || h("input");
-  tin.value = N.trusts[S.code].name;
+  if (hasN) tin.value = N.trusts[S.code].name;
   tin.addEventListener("focus", () => tin.select());
   tin.addEventListener("input", () => {
     const c = names[tin.value.trim().toLowerCase()];
