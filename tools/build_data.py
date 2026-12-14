@@ -8,6 +8,7 @@ import csv, json, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NHS = ROOT.parent / "nhs-rtt" / "data" / "clean"
 EPC = ROOT.parent / "home-heating-epc" / "data" / "clean"
+M1 = ROOT.parent / "m1-freight-webtris" / "data" / "clean"
 
 
 def pretty(name):
@@ -95,11 +96,37 @@ def epc():
     return out
 
 
-data = {"nhs": nhs(), "epc": epc()}
+def freight():
+    import datetime
+    sites = {r["site_id"]: r for r in csv.DictReader(open(M1 / "dim_site.csv"))}
+    sections = sorted({r["section"] for r in sites.values()}, key=lambda x: int([r for r in sites.values() if r["section"] == x][0]["section_order"]))
+    km = {r["section"]: float(r["section_km"]) for r in sites.values()}
+    dirs = ["Northbound", "Southbound"]
+    months = []
+    cell = collections.defaultdict(lambda: [0] * 7)   # (dir, section, dow, hour) -> sums
+    mcell = collections.defaultdict(lambda: [0] * 7)  # (dir, daytype, month)
+    for r in csv.DictReader(open(M1 / "fact_traffic_hourly.csv")):
+        st = sites[r["site_id"]]
+        d = dirs.index(st["direction"]); sec = sections.index(st["section"])
+        dt = datetime.date.fromisoformat(r["date"]); dow = dt.weekday(); mon = r["date"][:7]
+        if mon not in months:
+            months.append(mon)
+        v = [int(r["vehicles"]), int(r["hgv"]), int(r["intervals"]), int(r["slow_intervals"]), int(r["hgv_slow"]), float(r["hgv_delay_hours"]), 0]
+        for tgt in (cell[(d, sec, dow, int(r["hour"]))], mcell[(d, 0 if dow < 5 else 1, mon)]):
+            for i in range(6):
+                tgt[i] += v[i]
+    months.sort()
+    rows = [[k[0], k[1], k[2], k[3]] + [round(x, 3) if i == 5 else x for i, x in enumerate(v[:6])] for k, v in sorted(cell.items())]
+    mrows = [[k[0], k[1], months.index(k[2])] + [round(x, 3) if i == 5 else x for i, x in enumerate(v[:6])] for k, v in sorted(mcell.items())]
+    return {"sections": sections, "km": [km[x] for x in sections], "months": months, "rate": 87.29, "rows": rows, "mrows": mrows}
+
+
+data = {"nhs": nhs(), "epc": epc(), "m1": freight()}
 out = ROOT / "site"
 out.mkdir(exist_ok=True)
 (out / "data.js").write_text("window.DATA=" + json.dumps(data, separators=(",", ":")) + ";\n")
 t = data["nhs"]["trusts"]
 print("trusts", len(t), "months", len(data["nhs"]["months"]), "districts", len(data["epc"]) - 1)
 print("RK5 latest", t["RK5"]["tot"][-1], t["RK5"]["o52"][-1], "| NG", data["epc"]["NG"]["n"], data["epc"]["NG"]["below"], data["epc"]["NG"]["cost"], data["epc"]["NG"]["reach"] / data["epc"]["NG"]["below"])
+m=data["m1"]; print("m1 rows", len(m["rows"]), "delay", round(sum(r[9] for r in m["rows"])), "hgv", sum(r[5] for r in m["rows"]), "veh", sum(r[4] for r in m["rows"]))
 print("data.js bytes", (out / "data.js").stat().st_size)

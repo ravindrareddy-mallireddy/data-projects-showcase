@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 freight between J24 and J30 | Ravindra Reddy Mallireddy</title>
+<meta name="description" content="Interactive look at a year of M1 traffic counts between J24 and J30: HGV share, slow traffic and modelled delay cost.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in"><a class="brand" href="/">Ravindra Reddy Mallireddy</a><nav aria-label="Pages"><a href="/">Home</a><a href="/nhs">NHS waiting times</a><a href="/heating">Home heating</a><a href="/freight" aria-current="page">M1 freight</a></nav></div></header>
+<main id="main">
+<section class="project wrap first" id="m1" aria-labelledby="m1-h">
+  <div class="p-head">
+    <span class="tag">Project 3</span>
+    <h2 id="m1-h">Where and when does M1 freight slow down between J24 and J30?</h2>
+    <p class="lede">The question: when and where do lorries lose time on the M1 around Nottingham and Derby, and what is that time worth? The data is National Highways WebTRIS: 15-minute counts and average speeds from 16 monitoring sites (one per junction-to-junction section, per direction), July 2025 to June 2026. Use the filters; every chart responds.</p>
+  </div>
+
+  <div class="filters" role="group" aria-label="Project 3 filters">
+    <fieldset class="seg"><legend class="sr">Direction</legend>
+      <label><input type="radio" name="dir" value="all" checked><span>Both directions</span></label>
+      <label><input type="radio" name="dir" value="0"><span>Northbound</span></label>
+      <label><input type="radio" name="dir" value="1"><span>Southbound</span></label>
+    </fieldset>
+    <fieldset class="seg"><legend class="sr">Days</legend>
+      <label><input type="radio" name="daytype" value="all" checked><span>All days</span></label>
+      <label><input type="radio" name="daytype" value="wd"><span>Weekdays</span></label>
+      <label><input type="radio" name="daytype" value="we"><span>Weekends</span></label>
+    </fieldset>
+  </div>
+
+  <div class="tiles" id="fr-tiles" aria-live="polite"></div>
+
+  <div class="grid2">
+    <figure class="panel">
+      <figcaption><span class="ptitle">HGV share of vehicles, by hour of day</span><span class="psub">HGV means longer than 6.6 m, so it includes coaches and large vans</span></figcaption>
+      <div id="fr-hgv" class="chart short"></div>
+    </figure>
+    <figure class="panel">
+      <figcaption><span class="ptitle">HGV delay hours, by hour of day</span><span class="psub">Hours lost in quarter-hours with average speed under 50 mph</span></figcaption>
+      <div id="fr-hour" class="chart short"></div>
+    </figure>
+  </div>
+
+  <div class="grid2">
+    <figure class="panel">
+      <figcaption><span class="ptitle">HGV delay hours, by section</span><span class="psub">Straight-line section lengths, so delay is understated</span></figcaption>
+      <div id="fr-sec" class="hbars"></div>
+    </figure>
+    <figure class="panel">
+      <figcaption><span class="ptitle">HGV delay hours, by month</span><span class="psub">July 2025 to June 2026 (follows the direction and day filters)</span></figcaption>
+      <div id="fr-mon" class="chart short"></div>
+    </figure>
+  </div>
+
+  <aside class="note">
+    <h3>How the delay and cost are worked out</h3>
+    <p>For each quarter-hour with an average speed under 50 mph, delay hours = HGVs &times; section length &times; (1 / actual speed &minus; 1 / 60 mph). 60 mph is the HGV motorway limit. The value is &pound;87.29 per vehicle-hour, the DfT value of time for other goods vehicles (2023 prices); I took it from a DfT notice and did not check it against the TAG data book itself. It values lost HGV time only. Variable speed limits on smart motorway stretches also produce slow readings that are not congestion, so treat the totals as an estimate, probably a low one.</p>
+  </aside>
+
+  <div class="shots">
+    <h3>The Power BI report</h3>
+    <div class="shot-row">
+      <button class="shot" data-src="/assets/m1_01_overview.jpg" data-alt="Overview page of the M1 freight report"><img src="/assets/m1_01_overview.jpg" alt="Overview page of the M1 freight report" loading="lazy"><span>Overview</span></button>
+      <button class="shot" data-src="/assets/m1_02_when_and_where.jpg" data-alt="When and where page of the M1 freight report"><img src="/assets/m1_02_when_and_where.jpg" alt="When and where page of the M1 freight report" loading="lazy"><span>When and where</span></button>
+    </div>
+  </div>
+<p class="next"><a href="/heating">&larr; Project 2: Home heating</a></p>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+</div></footer>
+
+<div class="tooltip" id="tip" role="status" hidden></div>
+<dialog id="lightbox"><button class="close" aria-label="Close">Close</button><img alt=""></dialog>
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
