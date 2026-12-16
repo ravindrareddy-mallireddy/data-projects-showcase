@@ -95,7 +95,7 @@
     [
       ["People waiting, " + monthLabel(N.months[last], true), fmt(tr), "12 months earlier: " + fmt(t.tot[last - 12])],
       ["Over 52 weeks", pct(o / tr, 2), fmt(o) + " people; England " + pct(eo, 2)],
-      ["Seen within 18 weeks", pct(w / tr), "England " + pct(ew) + " (target 92%)"],
+      ["Waiting under 18 weeks", pct(w / tr), "England " + pct(ew) + " (standard 92%)"],
       ["Gap to England, over 52 weeks", (gap >= 0 ? "+" : "") + (gap * 100).toFixed(2) + " pts", gap > 0 ? "Worse than England" : "Better than England"],
     ].forEach(([k, v, d]) => {
       const x = h("div", { class: "tile" });
@@ -339,7 +339,7 @@
     colChart($("#fr-hgv"), hl, hour.map((a) => (a.veh ? a.hgv / a.veh : 0)), (v, ax) => pct(v, ax ? 0 : 1), "HGV share", 3);
     colChart($("#fr-hour"), hl, hour.map((a) => a.dl), (v) => fmt(v), "HGV delay hours", 3);
     colChart($("#fr-mon"), M.months.map((m) => monthLabel(m, true)), mon.map((a) => a.dl), (v) => fmt(v), "HGV delay hours", 2);
-    const rows = M.sections.map((n, i) => ({ name: n, value: sec[i].dl, label: fmt(sec[i].dl), tip: [n, [["HGV delay hours", fmt(sec[i].dl)], ["Slow quarter-hours", pct(sec[i].slow / sec[i].iv, 2)], ["HGV share", pct(sec[i].hgv / sec[i].veh)], ["Section length", M.km[i].toFixed(1) + " km (straight line)"]]] }));
+    const rows = M.sections.map((n, i) => ({ name: n, value: sec[i].dl, label: fmt(sec[i].dl), tip: [n, [["HGV delay hours", fmt(sec[i].dl)], ["Slow quarter-hours", pct(sec[i].slow / sec[i].iv, 2)], ["HGV share", pct(sec[i].hgv / sec[i].veh)], ["Section length", M.km[i].toFixed(1) + " km by road"]]] }));
     hbar($("#fr-sec"), rows, Math.max(1, ...rows.map((r) => r.value)));
   }
 

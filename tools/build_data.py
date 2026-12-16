@@ -1,7 +1,7 @@
-"""Build site/data.js from the two projects' clean tables (aggregates only, no row-level data).
+"""Build site/data.js from the three projects' clean tables (aggregates only, no row-level data).
 
 Run from this folder:  python3 tools/build_data.py
-Reads ../nhs-rtt/data/clean and ../home-heating-epc/data/clean.
+Reads ../nhs-rtt/data/clean, ../home-heating-epc/data/clean and ../m1-freight-webtris/data/clean (read only).
 """
 import csv, json, pathlib, collections
 
@@ -12,15 +12,23 @@ M1 = ROOT.parent / "m1-freight-webtris" / "data" / "clean"
 
 
 def pretty(name):
-    n = name.title().replace("Nhs", "NHS").replace(" And ", " and ").replace(" Of ", " of ").replace(" The ", " the ")
-    return n
+    """Trust names arrive already tidied by nhs-rtt/scripts/02_clean.py."""
+    return name
+
+
+def short_specialty(name):
+    """'General Surgery Service' -> 'General Surgery'; 'Other - Medical Services' -> 'Other medical'."""
+    if name.startswith("Other - "):
+        rest = name[len("Other - "):].removesuffix(" Services")
+        return "Other" if rest == "Other" else "Other " + rest.lower()
+    return name.removesuffix(" Service")
 
 
 def nhs():
     months = sorted({r["month"] for r in csv.DictReader(open(NHS / "fact_rtt.csv"))})
     mi = {m: i for i, m in enumerate(months)}
     names = {r["provider_code"]: pretty(r["provider_name"]) for r in csv.DictReader(open(NHS / "dim_provider.csv"))}
-    specs = {r["specialty_code"]: r["specialty_name"].replace(" Service", "") for r in csv.DictReader(open(NHS / "dim_specialty.csv"))}
+    specs = {r["specialty_code"]: short_specialty(r["specialty_name"]) for r in csv.DictReader(open(NHS / "dim_specialty.csv"))}
     n = len(months)
     tot = collections.defaultdict(lambda: [0] * n)
     o52 = collections.defaultdict(lambda: [0] * n)

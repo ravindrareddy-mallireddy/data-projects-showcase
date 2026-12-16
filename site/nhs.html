@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NHS waiting times: Sherwood Forest vs England | Ravindra Reddy Mallireddy</title>
 <meta name="description" content="Interactive look at 24 months of NHS referral-to-treatment waiting times, Sherwood Forest Hospitals compared with England.">
+<link rel="canonical" href="https://data-projects-showcase.vercel.app/nhs">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#005eb8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ravindra Reddy Mallireddy">
+<meta property="og:title" content="NHS waiting times: Sherwood Forest vs England | Ravindra Reddy Mallireddy">
+<meta property="og:description" content="Interactive look at 24 months of NHS referral-to-treatment waiting times, Sherwood Forest Hospitals compared with England.">
+<meta property="og:url" content="https://data-projects-showcase.vercel.app/nhs">
+<meta property="og:image" content="https://data-projects-showcase.vercel.app/assets/01_backlog.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -14,8 +24,10 @@
 <section class="project wrap first" id="nhs" aria-labelledby="nhs-h">
   <div class="p-head">
     <span class="tag">Project 1</span>
-    <h2 id="nhs-h">NHS waiting times: Sherwood Forest Hospitals vs England</h2>
+    <h1 id="nhs-h">NHS waiting times: Sherwood Forest Hospitals vs England</h1>
     <p class="lede">The question: how long are patients waiting at Sherwood Forest Hospitals NHS Foundation Trust, and how does that compare with England? The data is NHS England's monthly referral-to-treatment (RTT) files, November 2024 to October 2026. Pick any trust to compare it with England.</p>
+    <p class="finding"><b>What I found:</b> in October 2026, 32,724 people were waiting at Sherwood Forest, 9.7% fewer than a year earlier. 1.6% had waited over 52 weeks, against 1.7% for England.</p>
+    <p class="code-link"><a href="https://github.com/ravindrareddy-mallireddy/nhs-rtt">Code, Power BI model and write-up on GitHub</a></p>
   </div>
 
   <div class="filters" role="group" aria-label="Project 1 filters">
@@ -26,7 +38,7 @@
     <fieldset class="seg" aria-label="Measure">
       <legend class="sr">Measure</legend>
       <label><input type="radio" name="metric" value="o52" checked><span>Waiting over 52 weeks</span></label>
-      <label><input type="radio" name="metric" value="w18"><span>Seen within 18 weeks</span></label>
+      <label><input type="radio" name="metric" value="w18"><span>Waiting under 18 weeks</span></label>
       <label><input type="radio" name="metric" value="tot"><span>People waiting</span></label>
     </fieldset>
     <p class="hint" id="trust-hint">Type to search 141 trusts. Defaults to Sherwood Forest (RK5).</p>
@@ -49,7 +61,7 @@
 
   <aside class="note">
     <h3>Compare shares, not counts</h3>
-    <p>My England total for October 2026 is 6.59 million waiting. NHS England publishes about 7.4 million, because its figure includes estimates for seven trusts that did not submit data and mine uses submitted data only. The England <em>shares</em> do line up: 1.69% over 52 weeks in my model against about 1.6% published. So the England line here is always a share of the list, never a count, and Sherwood Forest's own figures are unaffected.</p>
+    <p>My England total for October 2026 is 6.59 million waiting. NHS England publishes about 7.4 million. Its figure includes estimates for seven trusts that did not submit data, and mine uses submitted data from NHS trusts only. The England <em>shares</em> do line up: 1.69% over 52 weeks in my model against about 1.6% published. So the England line here is always a share of the list, never a count, and Sherwood Forest's own figures are unaffected.</p>
   </aside>
 
   <div class="shots">
@@ -64,7 +76,7 @@
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates. <a href="https://github.com/ravindrareddy-mallireddy/nhs-rtt">Source code on GitHub</a>.</p>
 </div></footer>
 
 <div class="tooltip" id="tip" role="status" hidden></div>

@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three data projects, built end to end | Ravindra Reddy Mallireddy</title>
 <meta name="description" content="Interactive case studies: NHS waiting times at Sherwood Forest Hospitals, home heating across the NG postcodes, and freight delay on the M1.">
+<link rel="canonical" href="https://data-projects-showcase.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#005eb8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ravindra Reddy Mallireddy">
+<meta property="og:title" content="Three data projects, built end to end | Ravindra Reddy Mallireddy">
+<meta property="og:description" content="Interactive case studies: NHS waiting times at Sherwood Forest Hospitals, home heating across the NG postcodes, and freight delay on the M1.">
+<meta property="og:url" content="https://data-projects-showcase.vercel.app/">
+<meta property="og:image" content="https://data-projects-showcase.vercel.app/assets/01_backlog.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -44,23 +54,24 @@
   <ol class="steps">
     <li><b>Get the data.</b> Downloaded the public NHS RTT files, the 8.34 GB EPC bulk download and a year of National Highways traffic counts.</li>
     <li><b>Clean it in Python.</b> Streamed 30 million certificate rows, kept the latest certificate for each home, grouped messy age and tenure text, and dropped impossible values.</li>
-    <li><b>Model it.</b> A star schema in TMDL: one fact table with dimensions for date, trust, specialty, district and energy band.</li>
+    <li><b>Model it.</b> A star schema for each report, written in TMDL: one fact table with dimensions such as date, trust, specialty, district, energy band and M1 monitoring site.</li>
     <li><b>Measure it.</b> 19 DAX measures for the NHS report, 18 for the heating report and 22 for the M1 report, including England benchmarks and rankings with a minimum-size rule.</li>
-    <li><b>Report it.</b> Power BI reports on a shared NHS-blue theme, with dropdown slicers.</li>
-    <li><b>Check it.</b> Re-computed headline numbers in Python and compared the NHS model with NHS England's published figures.</li>
+    <li><b>Report it.</b> A three-page Power BI report for each project, with dropdown slicers.</li>
+    <li><b>Check it.</b> Re-computed every headline number in Python, independently of the model, and compared the NHS figures with NHS England's published statistics.</li>
   </ol>
-  <h3>Honest limits</h3>
+  <h3>Limits</h3>
   <ul class="limits">
     <li>Only homes with an EPC are in the heating data, and certificates describe modelled, not measured, energy use.</li>
     <li>The NHS England line is a benchmark of shares: seven large trusts did not submit in October 2026.</li>
-    <li>The Power BI reports run on a free licence, so they are shown here as screenshots; the charts above are rebuilt from the same aggregated data.</li>
+    <li>The M1 totals are estimates: section lengths come from OpenStreetMap, and variable speed limits also produce slow readings.</li>
+    <li>I built the Power BI reports on a free licence, which cannot publish to the web. Each project page shows screenshots of the report, and its interactive charts are rebuilt from the same aggregated data.</li>
   </ul>
-  <p class="skills"><b>Tools and skills:</b> Python (pandas-free streaming and cleaning), SQL-style modelling, star schemas, DAX, TMDL, Power BI, data validation, writing up limits plainly.</p>
+  <p class="skills"><b>Tools and skills:</b> Python (streaming large files, cleaning and deduplication), star-schema modelling, DAX, TMDL, Power BI, checking numbers against independent calculations and published figures.</p>
 </section>
 
 </main>
 <footer class="foot"><div class="wrap">
-  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates. <a href="https://github.com/ravindrareddy-mallireddy/data-projects-showcase">Source code for this site</a>.</p>
 </div></footer>
 
 <div class="tooltip" id="tip" role="status" hidden></div>

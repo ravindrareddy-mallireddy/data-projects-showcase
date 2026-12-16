@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M1 freight between J24 and J30 | Ravindra Reddy Mallireddy</title>
 <meta name="description" content="Interactive look at a year of M1 traffic counts between J24 and J30: HGV share, slow traffic and modelled delay cost.">
+<link rel="canonical" href="https://data-projects-showcase.vercel.app/freight">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#005eb8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ravindra Reddy Mallireddy">
+<meta property="og:title" content="M1 freight between J24 and J30 | Ravindra Reddy Mallireddy">
+<meta property="og:description" content="Interactive look at a year of M1 traffic counts between J24 and J30: HGV share, slow traffic and modelled delay cost.">
+<meta property="og:url" content="https://data-projects-showcase.vercel.app/freight">
+<meta property="og:image" content="https://data-projects-showcase.vercel.app/assets/m1_01_overview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -14,8 +24,10 @@
 <section class="project wrap first" id="m1" aria-labelledby="m1-h">
   <div class="p-head">
     <span class="tag">Project 3</span>
-    <h2 id="m1-h">Where and when does M1 freight slow down between J24 and J30?</h2>
-    <p class="lede">The question: when and where do lorries lose time on the M1 around Nottingham and Derby, and what is that time worth? The data is National Highways WebTRIS: 15-minute counts and average speeds from 16 monitoring sites (one per junction-to-junction section, per direction), July 2025 to June 2026. Use the filters; every chart responds.</p>
+    <h1 id="m1-h">Where and when does M1 freight slow down between J24 and J30?</h1>
+    <p class="lede">The question: when and where do lorries lose time on the M1 around Nottingham and Derby, and what is that time worth? The data is National Highways WebTRIS: 15-minute counts and average speeds from 16 monitoring sites (one per junction-to-junction section, per direction), July 2025 to June 2026. The filters change every chart.</p>
+    <p class="finding"><b>What I found:</b> only 1.9% of quarter-hours are slow, but that adds up to 99,765 HGV delay hours, about 3.4 minutes per HGV caught in slow traffic and roughly &pound;8.9m at &pound;89.09 an hour. Delay peaks at 16:00, on Fridays and in November 2025.</p>
+    <p class="code-link"><a href="https://github.com/ravindrareddy-mallireddy/m1-freight-webtris">Code, Power BI model and write-up on GitHub</a></p>
   </div>
 
   <div class="filters" role="group" aria-label="Project 3 filters">
@@ -46,7 +58,7 @@
 
   <div class="grid2">
     <figure class="panel">
-      <figcaption><span class="ptitle">HGV delay hours, by section</span><span class="psub">Road length between junctions, from OpenStreetMap</span></figcaption>
+      <figcaption><span class="ptitle">HGV delay hours, by section</span><span class="psub">Uses the road length between junctions, from OpenStreetMap</span></figcaption>
       <div id="fr-sec" class="hbars"></div>
     </figure>
     <figure class="panel">
@@ -57,7 +69,7 @@
 
   <aside class="note">
     <h3>How the delay and cost are worked out</h3>
-    <p>For each quarter-hour with an average speed under 50 mph, delay hours = HGVs &times; section length &times; (1 / actual speed &minus; 1 / 60 mph). 60 mph is the HGV motorway limit. The value is &pound;89.09 per vehicle-hour: the DfT TAG data book (table A1.3.1, v2.03) gives &pound;86.48 for other goods vehicles in 2023 prices, and the table is uplifted 1.5% a year, which gives 2025. It values lost HGV time only. Variable speed limits on smart motorway stretches also produce slow readings that are not congestion, and section lengths are road distances from OpenStreetMap with a few percent of error, so treat the totals as an estimate.</p>
+    <p>For each quarter-hour with an average speed under 50 mph, delay hours = HGVs &times; section length &times; (1 / actual speed &minus; 1 / 60 mph). 60 mph is the HGV motorway limit. The value is &pound;89.09 per vehicle-hour: the DfT TAG data book (table A1.3.1, v2.03) gives &pound;86.48 for other goods vehicles in 2023 prices, and I uplifted it by 1.5% a year to 2025, as the data book directs. It values lost HGV time only. Variable speed limits on smart motorway stretches also produce slow readings that are not congestion, and section lengths are road distances from OpenStreetMap with a few percent of error, so treat the totals as an estimate.</p>
   </aside>
 
   <div class="shots">
@@ -72,7 +84,7 @@
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates. <a href="https://github.com/ravindrareddy-mallireddy/m1-freight-webtris">Source code on GitHub</a>.</p>
 </div></footer>
 
 <div class="tooltip" id="tip" role="status" hidden></div>

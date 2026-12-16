@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home heating in the NG postcodes | Ravindra Reddy Mallireddy</title>
 <meta name="description" content="Interactive map of 433,134 energy certificates across 29 NG postcode districts: efficiency, heating type and modelled cost.">
+<link rel="canonical" href="https://data-projects-showcase.vercel.app/heating">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#005eb8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ravindra Reddy Mallireddy">
+<meta property="og:title" content="Home heating in the NG postcodes | Ravindra Reddy Mallireddy">
+<meta property="og:description" content="Interactive map of 433,134 energy certificates across 29 NG postcode districts: efficiency, heating type and modelled cost.">
+<meta property="og:url" content="https://data-projects-showcase.vercel.app/heating">
+<meta property="og:image" content="https://data-projects-showcase.vercel.app/assets/epc_01_overview.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -14,8 +24,10 @@
 <section class="project wrap first" id="heating" aria-labelledby="heat-h">
   <div class="p-head">
     <span class="tag">Project 2</span>
-    <h2 id="heat-h">Home heating in the NG postcodes</h2>
+    <h1 id="heat-h">Home heating in the NG postcodes</h1>
     <p class="lede">The question: which homes in the NG postcodes are expensive to heat, and what would it take to fix them? The data is the government's domestic Energy Performance Certificate register (30.7 million certificates, 433,134 NG homes after keeping the latest certificate for each), plus Ofgem price cap rates. Click a district on the map.</p>
+    <p class="finding"><b>What I found:</b> half of NG homes (50.6%, 219,262) are below band C, and 88.9% of those could reach it. Age matters most: about 85% of homes built before 1900 are below C, against under 5% of homes built since 2007.</p>
+    <p class="code-link"><a href="https://github.com/ravindrareddy-mallireddy/home-heating-epc">Code, Power BI model and write-up on GitHub</a></p>
   </div>
 
   <div class="filters" role="group" aria-label="Project 2 filters">
@@ -69,7 +81,7 @@
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io, National Highways WebTRIS, OpenStreetMap contributors (ODbL), DfT. Only aggregated figures appear on this page; no addresses or individual certificates. <a href="https://github.com/ravindrareddy-mallireddy/home-heating-epc">Source code on GitHub</a>.</p>
 </div></footer>
 
 <div class="tooltip" id="tip" role="status" hidden></div>
